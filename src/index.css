@@ -1,0 +1,184 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@400;500;600;700&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #1d2823;
+  --color-forest: #214e3f;
+  --color-forest-light: #285847;
+  --color-gold: #d8b56a;
+  --color-gold-dark: #967337;
+  --color-cream: #f8f5ed;
+  --color-sand: #eee8dc;
+  --color-stone: #dfdcd4;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  body {
+    background: #f8f5ed;
+    color: #1d2823;
+  }
+  a,
+  button {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+.font-arabic {
+  font-family: "Noto Kufi Arabic", sans-serif;
+}
+.font-english {
+  font-family: "Manrope", sans-serif;
+}
+
+.eyebrow {
+  color: #967337;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.font-arabic .eyebrow {
+  letter-spacing: 0.04em;
+}
+.section-title {
+  margin-top: 0.75rem;
+  max-width: 42rem;
+  font-size: clamp(2.25rem, 5vw, 3.5rem);
+  font-weight: 600;
+  line-height: 1.25;
+  color: #1d2823;
+}
+.nav-link {
+  position: relative;
+  padding-block: 0.4rem;
+  transition: color 180ms ease;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 0;
+  height: 1px;
+  background: #d8b56a;
+  transition: width 180ms ease;
+}
+.nav-link:hover::after {
+  width: 100%;
+}
+
+.button-primary,
+.button-secondary {
+  display: inline-flex;
+  min-height: 3.25rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  border-radius: 999px;
+  padding-inline: 1.5rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  transition:
+    transform 180ms ease,
+    background-color 180ms ease,
+    color 180ms ease;
+}
+.button-primary {
+  background: #214e3f;
+  color: white;
+}
+.button-primary:hover {
+  background: #1d2823;
+  transform: translateY(-2px);
+}
+.button-secondary {
+  border: 1px solid rgba(29, 40, 35, 0.2);
+  color: #1d2823;
+}
+.button-secondary:hover {
+  border-color: #214e3f;
+  color: #214e3f;
+  transform: translateY(-2px);
+}
+
+.decorative-ring {
+  position: absolute;
+  width: 34rem;
+  height: 34rem;
+  border: 1px solid rgba(216, 181, 106, 0.25);
+  border-radius: 999px;
+  box-shadow:
+    0 0 0 4rem rgba(216, 181, 106, 0.04),
+    0 0 0 8rem rgba(216, 181, 106, 0.025);
+}
+.product-card {
+  overflow: hidden;
+  border: 1px solid rgba(29, 40, 35, 0.1);
+  border-radius: 1.25rem;
+  background: white;
+  transition:
+    transform 250ms ease,
+    box-shadow 250ms ease;
+}
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 50px rgba(29, 40, 35, 0.1);
+}
+
+.contact-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  border-bottom: 1px solid rgba(29, 40, 35, 0.12);
+  padding-block: 1rem;
+  transition: border-color 180ms ease;
+}
+.contact-row:hover {
+  border-color: #214e3f;
+}
+.contact-icon {
+  display: grid;
+  width: 3rem;
+  height: 3rem;
+  flex: none;
+  place-items: center;
+  border-radius: 999px;
+  background: white;
+  color: #214e3f;
+}
+.contact-row small,
+.contact-row strong {
+  display: block;
+}
+.contact-row small {
+  margin-bottom: 0.2rem;
+  color: rgba(29, 40, 35, 0.5);
+  font-size: 0.68rem;
+}
+.contact-row strong {
+  overflow-wrap: anywhere;
+  color: #1d2823;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+@media (max-width: 640px) {
+  .font-arabic h1 {
+    font-size: 2.8rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
